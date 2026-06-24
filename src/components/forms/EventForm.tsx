@@ -158,31 +158,31 @@ export function EventForm({
             </button>
           </div>
 
-          {!isAllDay && (
-            <div className="px-4 py-3 border-t border-gray-100 flex items-end gap-3">
-              <div className="flex-1">
-                <p className="text-xs text-gray-500 mb-1">開始</p>
-                <input
-                  type="time"
-                  step={900}
-                  value={startTime}
-                  onChange={e => setStartTime(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-2 py-2.5 text-base font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-              <span className="text-gray-400 pb-2.5 shrink-0">—</span>
-              <div className="flex-1">
-                <p className="text-xs text-gray-500 mb-1">終了</p>
-                <input
-                  type="time"
-                  step={900}
-                  value={endTime}
-                  onChange={e => setEndTime(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-2 py-2.5 text-base font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
+          <div className={`px-4 py-3 border-t border-gray-100 flex items-end gap-3 transition-opacity ${isAllDay ? 'opacity-30 pointer-events-none' : 'opacity-100'}`}>
+            <div className="flex-1">
+              <p className="text-xs text-gray-500 mb-1">開始</p>
+              <input
+                type="time"
+                step={900}
+                value={startTime}
+                disabled={isAllDay}
+                onChange={e => setStartTime(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-2 py-2.5 text-base font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
             </div>
-          )}
+            <span className="text-gray-400 pb-2.5 shrink-0">—</span>
+            <div className="flex-1">
+              <p className="text-xs text-gray-500 mb-1">終了</p>
+              <input
+                type="time"
+                step={900}
+                value={endTime}
+                disabled={isAllDay}
+                onChange={e => setEndTime(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-2 py-2.5 text-base font-mono text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Place */}
